@@ -476,7 +476,7 @@ export default function Checkout({ onBackToMenu }) {
                       <div className="financial-row deposit-row highlight-row">
                         <div className="row-label-group">
                           <span className="label-bold">{t('checkout.depositRequired')}</span>
-                          <span className="badge-purple">InstaPay</span>
+                          {/* <span className="badge-purple">InstaPay</span> */}
                         </div>
                         <span className="deposit-amount-big">
                           {formatPrice(depositAmount, language)}
