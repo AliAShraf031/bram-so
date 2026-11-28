@@ -5,25 +5,46 @@
   min-height: 80vh;
 }
 
+.checkout-section .section-header {
+  margin-bottom: 1.5rem;
+}
+
+.checkout-section .section-header h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.35rem;
+}
+
+.checkout-section .section-header p {
+  font-size: 0.85rem;
+  max-width: 520px;
+  margin-inline: auto;
+}
+
+.checkout-section .section-badge {
+  font-size: 0.775rem;
+  padding: 0.25rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
 /* Top Back Navigation Bar */
 .checkout-top-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 2rem;
-  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--color-border);
 }
 
 .btn-back-to-menu {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  font-size: 0.95rem;
+  gap: 0.4rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
   background: #FFFFFF;
-  padding: 0.65rem 1.25rem;
+  padding: 0.5rem 1rem;
   border-radius: var(--radius-full);
   border: 1.5px solid var(--color-border);
   box-shadow: var(--shadow-sm);
@@ -39,18 +60,18 @@
 }
 
 .back-arrow {
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 
 .checkout-security-tag {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  font-size: 0.85rem;
+  gap: 0.35rem;
+  font-size: 0.775rem;
   font-weight: 700;
   color: var(--color-success);
   background: rgba(46, 125, 50, 0.1);
-  padding: 0.4rem 0.9rem;
+  padding: 0.35rem 0.75rem;
   border-radius: var(--radius-full);
 }
 
@@ -58,31 +79,31 @@
 .advance-booking-alert {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 0.75rem;
   background: #FFF8E1;
   border: 1.5px solid #FFE082;
   border-radius: var(--radius-lg);
-  padding: 1.25rem 1.5rem;
-  margin-bottom: 2.25rem;
+  padding: 0.95rem 1.15rem;
+  margin-bottom: 1.5rem;
   box-shadow: 0 4px 12px rgba(255, 179, 0, 0.12);
 }
 
 .alert-icon {
-  font-size: 1.75rem;
+  font-size: 1.35rem;
   line-height: 1;
 }
 
 .alert-title {
-  font-size: 1.05rem;
+  font-size: 0.875rem;
   font-weight: 800;
   color: #E65100;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .alert-text {
-  font-size: 0.95rem;
+  font-size: 0.8rem;
   color: #795548;
-  line-height: 1.5;
+  line-height: 1.45;
   margin: 0;
 }
 
@@ -91,36 +112,36 @@
   background: #FFFFFF;
   border: 2px dashed var(--color-border);
   border-radius: var(--radius-xl);
-  padding: 3.5rem 1.5rem;
+  padding: 2.5rem 1.25rem;
   text-align: center;
-  max-width: 540px;
+  max-width: 500px;
   margin-inline: auto;
 }
 
 .empty-cart-icon {
-  font-size: 3rem;
+  font-size: 2.5rem;
   display: block;
-  margin-bottom: 1rem;
+  margin-bottom: 0.75rem;
 }
 
 .checkout-empty-banner h3 {
-  font-size: 1.4rem;
+  font-size: 1.2rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.4rem;
 }
 
 .checkout-empty-banner p {
-  font-size: 1rem;
+  font-size: 0.875rem;
   color: var(--color-text-muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
 /* Columns Layout */
 .checkout-columns-layout {
   display: grid;
   grid-template-columns: 1.2fr 0.9fr;
-  gap: 2.5rem;
+  gap: 2rem;
   align-items: flex-start;
 }
 
@@ -128,31 +149,31 @@
 .form-card-block {
   background: #FFFFFF;
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: 1.25rem 1.35rem;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-sm);
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.25rem;
 }
 
 .block-title {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  font-size: 1.25rem;
+  gap: 0.6rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
-  padding-bottom: 1rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--color-border-subtle);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .block-step {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   background: var(--color-caramel);
   color: #FFFFFF;
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 800;
   display: flex;
   align-items: center;
@@ -177,7 +198,7 @@
 }
 
 .form-label {
-  font-size: 0.9rem;
+  font-size: 0.825rem;
   font-weight: 700;
   color: var(--color-chocolate-dark);
 }
@@ -188,11 +209,11 @@
 
 .form-input {
   width: 100%;
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem;
   border-radius: var(--radius-md);
   border: 1.5px solid var(--color-border);
   background: var(--color-cream-bg);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   color: var(--color-chocolate-dark);
   transition: all var(--transition-fast);
 }
@@ -209,16 +230,103 @@
 }
 
 .form-input-error {
-  font-size: 0.775rem;
+  font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-danger);
   margin-top: 0.2rem;
 }
 
 .input-helper-text {
-  font-size: 0.775rem;
+  font-size: 0.75rem;
   color: var(--color-text-light);
   margin-top: 0.2rem;
+}
+
+/* Date Input specific styling */
+.date-input-container {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.date-input-field {
+  width: 100%;
+  min-height: 48px;
+  height: 48px;
+  padding: 0.75rem 1rem;
+  padding-inline-end: 2.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  color-scheme: light;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  color: var(--color-chocolate-dark);
+}
+
+.date-input-field:focus {
+  background: #FFFFFF;
+  border-color: var(--color-caramel);
+  box-shadow: 0 0 0 3px rgba(200, 138, 88, 0.2);
+}
+
+/* Ensure Safari on iOS respects height and aligns text cleanly */
+.date-input-field::-webkit-date-and-time-value {
+  text-align: start;
+  min-height: 1.4em;
+  line-height: normal;
+  display: flex;
+  align-items: center;
+}
+
+/* Position native picker indicator cleanly over the icon */
+.date-input-field::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0;
+  width: 2.75rem;
+  height: 100%;
+  position: absolute;
+  inset-inline-end: 0;
+  top: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.date-input-icon-btn {
+  position: absolute;
+  inset-inline-end: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 1.25rem;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.selected-date-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(46, 125, 50, 0.08);
+  border: 1px solid rgba(46, 125, 50, 0.25);
+  color: var(--color-success);
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.825rem;
+  margin-top: 0.35rem;
+  line-height: 1.4;
+}
+
+.badge-check {
+  font-weight: 900;
+  color: var(--color-success);
 }
 
 .form-select {
@@ -242,12 +350,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 0.85rem;
+  gap: 0.4rem;
+  padding: 0.65rem 0.75rem;
   border-radius: var(--radius-md);
   background: var(--color-cream-surface);
   border: 1.5px solid var(--color-border);
   font-weight: 700;
+  font-size: 0.825rem;
   color: var(--color-chocolate-dark);
   cursor: pointer;
   transition: all var(--transition-normal);
@@ -272,47 +381,48 @@
 .delivery-fee-callout {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
+  gap: 0.5rem;
   background: rgba(200, 138, 88, 0.12);
   border: 1px dashed var(--color-caramel);
   border-radius: var(--radius-md);
-  padding: 0.75rem 1rem;
-  font-size: 0.85rem;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.775rem;
+  line-height: 1.45;
   font-weight: 700;
   color: var(--color-chocolate-dark);
-  margin-bottom: 1.25rem;
+  margin-bottom: 1rem;
 }
 
 .callout-icon {
-  font-size: 1.1rem;
+  font-size: 1rem;
 }
 
 /* Pickup Notice Box */
 .pickup-notice-box {
   display: flex;
-  gap: 1rem;
+  gap: 0.75rem;
   background: var(--color-cream-bg);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  padding: 1.25rem;
+  padding: 0.95rem 1.15rem;
   margin-bottom: 1rem;
 }
 
 .pickup-icon {
-  font-size: 1.75rem;
+  font-size: 1.35rem;
 }
 
 .pickup-info h4 {
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.2rem;
 }
 
 .pickup-info p {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: var(--color-text-muted);
-  line-height: 1.5;
+  line-height: 1.45;
   margin: 0;
 }
 
@@ -328,24 +438,24 @@
 .summary-box {
   background: #FFFFFF;
   border-radius: var(--radius-lg);
-  padding: 1.75rem;
+  padding: 1.25rem 1.35rem;
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-card);
 }
 
 .summary-card-title {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
-  margin-bottom: 1rem;
-  padding-bottom: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px solid var(--color-border-subtle);
 }
 
 .summary-items-preview {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
   max-height: 160px;
   overflow-y: auto;
   padding-inline-end: 0.25rem;
@@ -355,7 +465,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.85rem;
+  font-size: 0.8rem;
   color: var(--color-chocolate-mid);
 }
 
@@ -365,40 +475,41 @@
 
 .item-price-calc {
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .summary-divider {
   height: 1px;
   background: var(--color-border-subtle);
-  margin-block: 1rem;
+  margin-block: 0.75rem;
 }
 
 .summary-financial-rows {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
+  gap: 0.75rem;
 }
 
 .financial-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
   color: var(--color-chocolate-dark);
 }
 
 .financial-row.highlight-row {
   background: rgba(200, 138, 88, 0.12);
   border: 1.5px dashed var(--color-caramel);
-  padding: 0.75rem 1rem;
+  padding: 0.65rem 0.85rem;
   border-radius: var(--radius-md);
-  margin-block: 0.25rem;
+  margin-block: 0.2rem;
 }
 
 .row-label-group {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .label-bold {
@@ -414,21 +525,37 @@
   border-radius: 4px;
 }
 
+.financial-row.deposit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.deposit-row .row-label-group {
+  flex: 1;
+  min-width: 0;
+}
+
 .deposit-amount-big {
-  font-size: 1.35rem;
+  font-size: 1.1rem;
   font-weight: 900;
   color: var(--color-caramel);
+  white-space: nowrap;
+  flex-shrink: 0;
+  display: inline-block;
+  letter-spacing: -0.01em;
 }
 
 .deposit-warning-box {
   display: flex;
   align-items: flex-start;
-  gap: 0.5rem;
+  gap: 0.45rem;
   background: var(--color-cream-surface);
   border-radius: var(--radius-md);
-  padding: 0.75rem;
-  margin-top: 1rem;
-  font-size: 0.8rem;
+  padding: 0.65rem 0.75rem;
+  margin-top: 0.85rem;
+  font-size: 0.75rem;
   color: var(--color-text-muted);
   line-height: 1.4;
 }
@@ -437,7 +564,7 @@
 .instapay-payment-card {
   background: #FFFFFF;
   border-radius: var(--radius-lg);
-  padding: 1.5rem;
+  padding: 1.25rem 1.35rem;
   border: 1.5px solid #7B1FA2;
   box-shadow: 0 4px 16px rgba(123, 31, 162, 0.08);
 }
@@ -445,53 +572,53 @@
 .instapay-header {
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 0.75rem;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
 }
 
 .instapay-logo-badge {
   background: #7B1FA2;
   color: #FFFFFF;
   font-weight: 900;
-  font-size: 0.85rem;
-  padding: 0.25rem 0.65rem;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.55rem;
   border-radius: var(--radius-sm);
   letter-spacing: 0.05em;
 }
 
 .instapay-header h4 {
-  font-size: 1.05rem;
+  font-size: 0.95rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
   margin: 0;
 }
 
 .instapay-desc {
-  font-size: 0.85rem;
+  font-size: 0.775rem;
   color: var(--color-text-muted);
-  margin-bottom: 1rem;
+  margin-bottom: 0.85rem;
   line-height: 1.4;
 }
 
 .instapay-details-list {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
+  gap: 0.55rem;
+  margin-bottom: 0.85rem;
 }
 
 .instapay-row {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 0.2rem;
   background: var(--color-cream-bg);
-  padding: 0.65rem 0.85rem;
+  padding: 0.55rem 0.75rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--color-border);
 }
 
 .instapay-label {
-  font-size: 0.725rem;
+  font-size: 0.7rem;
   font-weight: 700;
   color: var(--color-text-light);
 }
@@ -500,23 +627,23 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.45rem;
 }
 
 .instapay-val {
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 800;
   color: var(--color-chocolate-dark);
   word-break: break-all;
 }
 
 .btn-copy {
-  padding: 0.3rem 0.65rem;
+  padding: 0.25rem 0.55rem;
   border-radius: var(--radius-sm);
   background: #FFFFFF;
   border: 1px solid var(--color-border);
   color: var(--color-caramel);
-  font-size: 0.75rem;
+  font-size: 0.725rem;
   font-weight: 700;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -529,11 +656,11 @@
 }
 
 .screenshot-reminder {
-  font-size: 0.825rem;
+  font-size: 0.775rem;
   font-weight: 700;
   color: #7B1FA2;
   background: rgba(123, 31, 162, 0.08);
-  padding: 0.65rem 0.85rem;
+  padding: 0.55rem 0.75rem;
   border-radius: var(--radius-md);
   line-height: 1.4;
 }
@@ -541,10 +668,11 @@
 /* Submit WhatsApp Button */
 .submit-whatsapp-btn {
   width: 100%;
-  padding: 1.1rem;
-  font-size: 1.1rem;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.95rem;
   background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
-  box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+  min-height: 48px;
 }
 
 .submit-whatsapp-btn:hover:not(:disabled) {
@@ -570,55 +698,98 @@
 }
 
 @media (max-width: 640px) {
+  .checkout-section .section-header h2 {
+    font-size: 1.25rem;
+  }
+  .checkout-section .section-header p {
+    font-size: 0.8rem;
+  }
   .checkout-top-bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.75rem;
-    margin-bottom: 1.5rem;
+    gap: 0.65rem;
+    margin-bottom: 1.25rem;
   }
   .btn-back-to-menu {
     justify-content: center;
     width: 100%;
-    padding: 0.75rem;
-    min-height: 44px;
+    padding: 0.55rem;
+    min-height: 40px;
+    font-size: 0.825rem;
   }
   .checkout-security-tag {
     justify-content: center;
+    font-size: 0.75rem;
   }
   .form-card-block {
-    padding: 1.25rem 1rem;
-    margin-bottom: 1.25rem;
+    padding: 1rem 0.85rem;
+    margin-bottom: 1rem;
   }
   .summary-box {
-    padding: 1.25rem 1rem;
+    padding: 1rem 0.85rem;
   }
   .instapay-payment-card {
-    padding: 1.25rem 1rem;
+    padding: 1rem 0.85rem;
   }
   .order-type-tabs {
-    gap: 0.5rem;
+    gap: 0.45rem;
   }
   .order-type-tab {
-    padding: 0.75rem 0.45rem;
-    font-size: 0.85rem;
-    min-height: 48px;
+    padding: 0.6rem 0.4rem;
+    font-size: 0.8rem;
+    min-height: 42px;
   }
   .instapay-value-box {
     flex-wrap: wrap;
     gap: 0.4rem;
   }
   .btn-copy {
-    min-height: 34px;
-    padding: 0.35rem 0.75rem;
+    min-height: 32px;
+    padding: 0.3rem 0.65rem;
+    font-size: 0.7rem;
   }
   .submit-whatsapp-btn {
-    min-height: 52px;
-    font-size: 1.05rem;
+    min-height: 48px;
+    font-size: 0.925rem;
+    padding: 0.85rem;
+  }
+  .financial-row.deposit-row {
+    padding: 0.65rem 0.75rem;
+    gap: 0.45rem;
+  }
+  .deposit-row .row-label-group {
+    flex: 1;
+    min-width: 0;
+  }
+  .deposit-row .label-bold {
+    font-size: 0.8rem;
+    line-height: 1.35;
+    display: block;
+  }
+  .deposit-amount-big {
+    font-size: 1rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .date-input-field {
+    font-size: 1rem;
+    min-height: 46px;
+    height: 46px;
+  }
+  .selected-date-badge {
+    font-size: 0.75rem;
+    padding: 0.3rem 0.55rem;
   }
 }
 
 @media (max-width: 380px) {
   .order-type-tabs {
     grid-template-columns: 1fr;
+  }
+  .deposit-row .label-bold {
+    font-size: 0.775rem;
+  }
+  .deposit-amount-big {
+    font-size: 0.95rem;
   }
 }

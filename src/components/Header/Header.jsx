@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCart } from '../../context/CartContext';
 import { restaurant } from '../../config/restaurant';
@@ -19,6 +20,18 @@ export default function Header({ onOpenCart, onNavClick }) {
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // Lock background body scroll when mobile menu is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
 
   const closeMobileMenu = () => setMobileMenuOpen(false);
 
@@ -143,88 +156,94 @@ export default function Header({ onOpenCart, onNavClick }) {
         </div>
       </div>
 
-      {/* Mobile Drawer Navigation */}
-      <div
-        className={`mobile-menu-overlay ${mobileMenuOpen ? 'is-open' : ''}`}
-        onClick={closeMobileMenu}
-        aria-hidden="true"
-      />
+      {/* Mobile Drawer Navigation rendered via Portal to escape header backdrop-filter */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <>
+            <div
+              className={`mobile-menu-overlay ${mobileMenuOpen ? 'is-open' : ''}`}
+              onClick={closeMobileMenu}
+              aria-hidden="true"
+            />
 
-      <div
-        className={`mobile-menu-drawer ${mobileMenuOpen ? 'is-open' : ''} ${isRTL ? 'dir-rtl' : 'dir-ltr'}`}
-        data-drawer="mobile-nav"
-        role="dialog"
-        aria-label="Mobile Navigation"
-      >
-        <div className="drawer-header">
-          <div className="drawer-brand">
-            <img src={logoImg} alt="Bram So" width="46" height="46" />
-            <div>
-              <div className="drawer-title">برام سو – Bram So</div>
-              <div className="drawer-subtitle">{restaurant.slogan[language]}</div>
+            <div
+              className={`mobile-menu-drawer ${mobileMenuOpen ? 'is-open' : ''} ${isRTL ? 'dir-rtl' : 'dir-ltr'}`}
+              data-drawer="mobile-nav"
+              role="dialog"
+              aria-label="Mobile Navigation"
+            >
+              <div className="drawer-header">
+                <div className="drawer-brand">
+                  <img src={logoImg} alt="Bram So" width="40" height="40" />
+                  <div>
+                    <div className="drawer-title">برام سو – Bram So</div>
+                    <div className="drawer-subtitle">{restaurant.slogan[language]}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  className="drawer-close-btn"
+                  data-action="close-mobile-nav"
+                  onClick={closeMobileMenu}
+                  aria-label="Close menu"
+                >
+                  ✕
+                </button>
+              </div>
+
+              <nav className="mobile-nav-links">
+                <a href="#home" onClick={(e) => scrollToSection(e, 'home')}>
+                  <span className="nav-icon">🏠</span>
+                  <span>{t('nav.home')}</span>
+                </a>
+                <a href="#menu" onClick={(e) => scrollToSection(e, 'menu')}>
+                  <span className="nav-icon">🍰</span>
+                  <span>{t('nav.menu')}</span>
+                </a>
+                <a href="#our-story" onClick={(e) => scrollToSection(e, 'our-story')}>
+                  <span className="nav-icon">❤️</span>
+                  <span>{t('nav.ourStory')}</span>
+                </a>
+                <a href="#reviews" onClick={(e) => scrollToSection(e, 'reviews')}>
+                  <span className="nav-icon">⭐</span>
+                  <span>{t('nav.reviews')}</span>
+                </a>
+                <a href="#faq" onClick={(e) => scrollToSection(e, 'faq')}>
+                  <span className="nav-icon">❓</span>
+                  <span>{t('nav.faq')}</span>
+                </a>
+                <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>
+                  <span className="nav-icon">📞</span>
+                  <span>{t('nav.contact')}</span>
+                </a>
+              </nav>
+
+              <div className="drawer-footer">
+                <button
+                  type="button"
+                  className="drawer-lang-btn"
+                  onClick={() => {
+                    toggleLanguage();
+                    closeMobileMenu();
+                  }}
+                >
+                  <span>🌐 {language === 'ar' ? 'English Website' : 'الموقع باللغة العربية'}</span>
+                </button>
+
+                <a
+                  href={`https://wa.me/${restaurant.whatsappFull}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="drawer-whatsapp-btn"
+                >
+                  <WhatsAppIcon size={20} />
+                  <span>تواصل واتساب: {restaurant.whatsapp}</span>
+                </a>
+              </div>
             </div>
-          </div>
-          <button
-            type="button"
-            className="drawer-close-btn"
-            data-action="close-mobile-nav"
-            onClick={closeMobileMenu}
-            aria-label="Close menu"
-          >
-            ✕
-          </button>
-        </div>
-
-        <nav className="mobile-nav-links">
-          <a href="#home" onClick={(e) => scrollToSection(e, 'home')}>
-            <span className="nav-icon">🏠</span>
-            <span>{t('nav.home')}</span>
-          </a>
-          <a href="#menu" onClick={(e) => scrollToSection(e, 'menu')}>
-            <span className="nav-icon">🍰</span>
-            <span>{t('nav.menu')}</span>
-          </a>
-          <a href="#our-story" onClick={(e) => scrollToSection(e, 'our-story')}>
-            <span className="nav-icon">❤️</span>
-            <span>{t('nav.ourStory')}</span>
-          </a>
-          <a href="#reviews" onClick={(e) => scrollToSection(e, 'reviews')}>
-            <span className="nav-icon">⭐</span>
-            <span>{t('nav.reviews')}</span>
-          </a>
-          <a href="#faq" onClick={(e) => scrollToSection(e, 'faq')}>
-            <span className="nav-icon">❓</span>
-            <span>{t('nav.faq')}</span>
-          </a>
-          <a href="#contact" onClick={(e) => scrollToSection(e, 'contact')}>
-            <span className="nav-icon">📞</span>
-            <span>{t('nav.contact')}</span>
-          </a>
-        </nav>
-
-        <div className="drawer-footer">
-          <button
-            type="button"
-            className="drawer-lang-btn"
-            onClick={() => {
-              toggleLanguage();
-              closeMobileMenu();
-            }}
-          >
-            <span>🌐 {language === 'ar' ? 'English Website' : 'الموقع باللغة العربية'}</span>
-          </button>
-
-          <a
-            href={`https://wa.me/${restaurant.whatsappFull}`}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="drawer-whatsapp-btn"
-          >
-            <WhatsAppIcon size={20} />
-            <span>تواصل واتساب: {restaurant.whatsapp}</span>
-          </a>
-        </div>
-      </div>
+          </>,
+          document.body
+        )}
     </header>
   );
 }

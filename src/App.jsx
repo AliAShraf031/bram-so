@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { LanguageProvider } from './context/LanguageContext';
 import { CartProvider } from './context/CartContext';
 import AnnouncementBar from './components/AnnouncementBar/AnnouncementBar';
@@ -20,7 +20,45 @@ import './App.css';
 
 function MainApp() {
   const [selectedProduct, setSelectedProduct] = useState(null);
-  const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
+  const [isCheckoutOpen, setIsCheckoutOpen] = useState(() => {
+    if (typeof window === 'undefined') return false;
+    return (
+      window.location.hash === '#checkout' ||
+      sessionStorage.getItem('bramso_page') === 'checkout'
+    );
+  });
+
+  // Ensure scroll is at the top whenever checkout is open
+  useEffect(() => {
+    if (isCheckoutOpen) {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+      const timer = setTimeout(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+        document.documentElement.scrollTop = 0;
+        document.body.scrollTop = 0;
+      }, 50);
+      return () => clearTimeout(timer);
+    }
+  }, [isCheckoutOpen]);
+
+  // Sync state with browser navigation (Back/Forward, hash change, reload)
+  useEffect(() => {
+    const handleUrlChange = () => {
+      const isCheckout =
+        window.location.hash === '#checkout' ||
+        sessionStorage.getItem('bramso_page') === 'checkout';
+      setIsCheckoutOpen(isCheckout);
+    };
+
+    window.addEventListener('popstate', handleUrlChange);
+    window.addEventListener('hashchange', handleUrlChange);
+    return () => {
+      window.removeEventListener('popstate', handleUrlChange);
+      window.removeEventListener('hashchange', handleUrlChange);
+    };
+  }, []);
 
   const handleOpenProductModal = (product) => {
     setSelectedProduct(product);
@@ -33,12 +71,26 @@ function MainApp() {
   // Called from Cart Drawer "متابعة إتمام الحجز"
   const handleProceedToCheckout = () => {
     setIsCheckoutOpen(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    try {
+      sessionStorage.setItem('bramso_page', 'checkout');
+    } catch {}
+    if (window.location.hash !== '#checkout') {
+      window.history.pushState({ page: 'checkout' }, '', '#checkout');
+    }
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
   };
 
   // Called from Checkout "العودة للمنيو ومتابعة التسوق"
   const handleBackToMenu = () => {
     setIsCheckoutOpen(false);
+    try {
+      sessionStorage.removeItem('bramso_page');
+    } catch {}
+    if (window.location.hash === '#checkout') {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
     setTimeout(() => {
       const menuEl = document.getElementById('menu');
       if (menuEl) {
@@ -49,13 +101,24 @@ function MainApp() {
     }, 50);
   };
 
+  // Called from Header & Footer nav links
+  const handleNavClick = () => {
+    setIsCheckoutOpen(false);
+    try {
+      sessionStorage.removeItem('bramso_page');
+    } catch {}
+    if (window.location.hash === '#checkout') {
+      window.history.pushState(null, '', window.location.pathname + window.location.search);
+    }
+  };
+
   return (
     <div className="bramso-app">
       {/* 1. Top Announcement Marquee Bar */}
       <AnnouncementBar />
 
       {/* 2. Sticky Header & Navigation */}
-      <Header onNavClick={() => setIsCheckoutOpen(false)} />
+      <Header onNavClick={handleNavClick} />
 
       <main id="main-content">
         {isCheckoutOpen ? (
@@ -94,7 +157,7 @@ function MainApp() {
       </main>
 
       {/* 9. Footer */}
-      <Footer onNavClick={() => setIsCheckoutOpen(false)} />
+      <Footer onNavClick={handleNavClick} />
 
       {/* 10. Shopping Cart Drawer */}
       <CartDrawer onProceedToCheckout={handleProceedToCheckout} />

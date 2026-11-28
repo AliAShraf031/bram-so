@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { useCart } from '../../context/CartContext';
 import { bookingConfig } from '../../config/booking';
@@ -48,6 +48,30 @@ export default function Checkout({ onBackToMenu }) {
       maxDateStr: toISOString(maxDate),
     };
   }, []);
+
+  // Ensure scroll is at the top when entering checkout
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, []);
+
+  // Friendly formatted date string for confirmation badge
+  const formattedSelectedDate = useMemo(() => {
+    if (!bookingDate) return '';
+    try {
+      const [year, month, day] = bookingDate.split('-').map(Number);
+      const dateObj = new Date(year, month - 1, day);
+      return dateObj.toLocaleDateString(language === 'ar' ? 'ar-EG' : 'en-US', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+      });
+    } catch {
+      return bookingDate;
+    }
+  }, [bookingDate, language]);
 
   // Copy helper
   const handleCopy = (text, fieldName) => {
@@ -110,7 +134,6 @@ export default function Checkout({ onBackToMenu }) {
 
     if (!validateForm()) {
       // Scroll to the first error
-      const firstErrorKey = Object.keys(errors)[0];
       const errorEl = document.querySelector('.form-input-error');
       if (errorEl) {
         errorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -190,7 +213,14 @@ export default function Checkout({ onBackToMenu }) {
             <span className="empty-cart-icon">🛒</span>
             <h3>{t('checkout.errors.cartEmpty')}</h3>
             <p>يرجى اختيار البوكسات المفضلة أولاً لحساب العربون وإتمام الحجز.</p>
-            <a href="#menu" className="btn-primary">
+            <a
+              href="#menu"
+              className="btn-primary"
+              onClick={(e) => {
+                e.preventDefault();
+                onBackToMenu?.();
+              }}
+            >
               {t('cart.exploreMenu')}
             </a>
           </div>
@@ -280,16 +310,54 @@ export default function Checkout({ onBackToMenu }) {
                       <label htmlFor="bookingDate" className="form-label">
                         {t('checkout.date')} <span className="req">*</span>
                       </label>
-                      <input
-                        id="bookingDate"
-                        type="date"
-                        className={`form-input ${errors.bookingDate ? 'has-error' : ''}`}
-                        min={minDateStr}
-                        max={maxDateStr}
-                        value={bookingDate}
-                        onChange={(e) => setBookingDate(e.target.value)}
-                        required
-                      />
+                      <div className="date-input-container">
+                        <input
+                          id="bookingDate"
+                          type="date"
+                          className={`form-input date-input-field ${errors.bookingDate ? 'has-error' : ''}`}
+                          min={minDateStr}
+                          max={maxDateStr}
+                          value={bookingDate}
+                          onChange={(e) => setBookingDate(e.target.value)}
+                          onClick={(e) => {
+                            try {
+                              e.currentTarget.showPicker?.();
+                            } catch {}
+                          }}
+                          required
+                        />
+                        <button
+                          type="button"
+                          className="date-input-icon-btn"
+                          aria-label="Open date picker"
+                          tabIndex={-1}
+                          onClick={() => {
+                            const dateEl = document.getElementById('bookingDate');
+                            try {
+                              if (typeof dateEl?.showPicker === 'function') {
+                                dateEl.showPicker();
+                              } else {
+                                dateEl?.focus();
+                              }
+                            } catch {
+                              dateEl?.focus();
+                            }
+                          }}
+                        >
+                          📅
+                        </button>
+                      </div>
+
+                      {formattedSelectedDate && (
+                        <div className="selected-date-badge">
+                          <span className="badge-check">✓</span>
+                          <span>
+                            {language === 'ar' ? 'تاريخ الحجز المختار:' : 'Selected date:'}{' '}
+                            <strong>{formattedSelectedDate}</strong>
+                          </span>
+                        </div>
+                      )}
+
                       <span className="input-helper-text">
                         📅 {t('checkout.dateHelper')}
                       </span>
