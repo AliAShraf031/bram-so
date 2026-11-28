@@ -1,0 +1,19 @@
+.best-sellers-section {
+  background: var(--color-cream-surface);
+  border-top: 1px solid var(--color-border-subtle);
+  border-bottom: 1px solid var(--color-border-subtle);
+  position: relative;
+}
+
+.best-sellers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.75rem;
+}
+
+@media (max-width: 640px) {
+  .best-sellers-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
